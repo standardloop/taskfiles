@@ -108,11 +108,7 @@ tasks:
     cmds:
       - |
         printf "{{.REPO_NAME}}: "
-        if [ -n "$CI" ]; then
-          curl -s -H "Authorization: Bearer $GITHUB_TOKEN" https://api.github.com/repos/standardloop/{{.REPO_NAME}}/releases/latest | jq -r .tag_name
-        else
-          gh release list --repo standardloop/{{.REPO_NAME}} --limit 1 --json tagName --jq '.[0].tagName'
-        fi
+        gh release list --repo standardloop/{{.REPO_NAME}} --limit 1 --json tagName --jq '.[0].tagName'
 
   dependencies:get-latest:
     silent: true
@@ -155,12 +151,7 @@ tasks:
     vars:
       REPO_NAME: c-logger
       DYLIB_VERSION_RAW:
-        sh: |
-          if [ -n "$CI" ]; then
-            curl -s -H "Authorization: Bearer $GITHUB_TOKEN" https://api.github.com/repos/standardloop/{{.REPO_NAME}}/releases/latest | jq -r .tag_name
-          else
-            gh release list --repo standardloop/{{.REPO_NAME}} --limit 1 --json tagName --jq '.[0].tagName'
-          fi
+        sh: gh release list --repo standardloop/{{.REPO_NAME}} --limit 1 --json tagName --jq '.[0].tagName'
       DYLIB_VERSION: '{{ trimPrefix "v" .DYLIB_VERSION_RAW }}'
       DYLIB_NAME: logger
     cmds:
@@ -169,12 +160,7 @@ tasks:
         vars:
           REPO_NAME: c-logger
           DYLIB_VERSION_RAW:
-            sh: |
-              if [ -n "$CI" ]; then
-                curl -s -H "Authorization: Bearer $GITHUB_TOKEN" https://api.github.com/repos/standardloop/{{.REPO_NAME}}/releases/latest | jq -r .tag_name
-              else
-                gh release list --repo standardloop/{{.REPO_NAME}} --limit 1 --json tagName --jq '.[0].tagName'
-              fi
+            sh: gh release list --repo standardloop/{{.REPO_NAME}} --limit 1 --json tagName --jq '.[0].tagName'
           DYLIB_VERSION: '{{ trimPrefix "v" .DYLIB_VERSION_RAW }}'
           DYLIB_NAME: logger
     status:
@@ -199,12 +185,7 @@ tasks:
     vars:
       REPO_NAME: c-util
       DYLIB_VERSION_RAW:
-        sh: |
-          if [ -n "$CI" ]; then
-            curl -s -H "Authorization: Bearer $GITHUB_TOKEN" https://api.github.com/repos/standardloop/{{.REPO_NAME}}/releases/latest | jq -r .tag_name
-          else
-            gh release list --repo standardloop/{{.REPO_NAME}} --limit 1 --json tagName --jq '.[0].tagName'
-          fi
+        sh: gh release list --repo standardloop/{{.REPO_NAME}} --limit 1 --json tagName --jq '.[0].tagName'
       DYLIB_VERSION: '{{ trimPrefix "v" .DYLIB_VERSION_RAW }}'
       DYLIB_NAME: util
     cmds:
@@ -213,12 +194,7 @@ tasks:
         vars:
           REPO_NAME: c-util
           DYLIB_VERSION_RAW:
-            sh: |
-              if [ -n "$CI" ]; then
-                curl -s -H "Authorization: Bearer $GITHUB_TOKEN" https://api.github.com/repos/standardloop/{{.REPO_NAME}}/releases/latest | jq -r .tag_name
-              else
-                gh release list --repo standardloop/{{.REPO_NAME}} --limit 1 --json tagName --jq '.[0].tagName'
-              fi
+            sh: gh release list --repo standardloop/{{.REPO_NAME}} --limit 1 --json tagName --jq '.[0].tagName'
           DYLIB_VERSION: '{{ trimPrefix "v" .DYLIB_VERSION_RAW }}'
           DYLIB_NAME: util
     status:
@@ -243,12 +219,7 @@ tasks:
     vars:
       REPO_NAME: c-collections
       DYLIB_VERSION_RAW:
-        sh: |
-          if [ -n "$CI" ]; then
-            curl -s -H "Authorization: Bearer $GITHUB_TOKEN" https://api.github.com/repos/standardloop/{{.REPO_NAME}}/releases/latest | jq -r .tag_name
-          else
-            gh release list --repo standardloop/{{.REPO_NAME}} --limit 1 --json tagName --jq '.[0].tagName'
-          fi
+        sh: gh release list --repo standardloop/{{.REPO_NAME}} --limit 1 --json tagName --jq '.[0].tagName'
       DYLIB_VERSION: '{{ trimPrefix "v" .DYLIB_VERSION_RAW }}'
       DYLIB_NAME: collections
     cmds:
@@ -257,12 +228,7 @@ tasks:
         vars:
           REPO_NAME: c-collections
           DYLIB_VERSION_RAW:
-            sh: |
-              if [ -n "$CI" ]; then
-                curl -s -H "Authorization: Bearer $GITHUB_TOKEN" https://api.github.com/repos/standardloop/{{.REPO_NAME}}/releases/latest | jq -r .tag_name
-              else
-                gh release list --repo standardloop/{{.REPO_NAME}} --limit 1 --json tagName --jq '.[0].tagName'
-              fi
+            sh: gh release list --repo standardloop/{{.REPO_NAME}} --limit 1 --json tagName --jq '.[0].tagName'
           DYLIB_VERSION: '{{ trimPrefix "v" .DYLIB_VERSION_RAW }}'
           DYLIB_NAME: collections
     status:
@@ -287,12 +253,7 @@ tasks:
     vars:
       REPO_NAME: c-json
       DYLIB_VERSION_RAW:
-        sh: |
-          if [ -n "$CI" ]; then
-            curl -s -H "Authorization: Bearer $GITHUB_TOKEN" https://api.github.com/repos/standardloop/{{.REPO_NAME}}/releases/latest | jq -r .tag_name
-          else
-            gh release list --repo standardloop/{{.REPO_NAME}} --limit 1 --json tagName --jq '.[0].tagName'
-          fi
+        sh: gh release list --repo standardloop/{{.REPO_NAME}} --limit 1 --json tagName --jq '.[0].tagName'
       DYLIB_VERSION: '{{ trimPrefix "v" .DYLIB_VERSION_RAW }}'
       DYLIB_NAME: json
     cmds:
@@ -301,12 +262,7 @@ tasks:
         vars:
           REPO_NAME: c-json
           DYLIB_VERSION_RAW:
-            sh: |
-              if [ -n "$CI" ]; then
-                curl -s -H "Authorization: Bearer $GITHUB_TOKEN" https://api.github.com/repos/standardloop/{{.REPO_NAME}}/releases/latest | jq -r .tag_name
-              else
-                gh release list --repo standardloop/{{.REPO_NAME}} --limit 1 --json tagName --jq '.[0].tagName'
-              fi
+            sh: gh release list --repo standardloop/{{.REPO_NAME}} --limit 1 --json tagName --jq '.[0].tagName'
           DYLIB_VERSION: '{{ trimPrefix "v" .DYLIB_VERSION_RAW }}'
           DYLIB_NAME: json
     status:
@@ -331,12 +287,7 @@ tasks:
     vars:
       REPO_NAME: c-testing
       DYLIB_VERSION_RAW:
-        sh: |
-          if [ -n "$CI" ]; then
-            curl -s -H "Authorization: Bearer $GITHUB_TOKEN" https://api.github.com/repos/standardloop/{{.REPO_NAME}}/releases/latest | jq -r .tag_name
-          else
-            gh release list --repo standardloop/{{.REPO_NAME}} --limit 1 --json tagName --jq '.[0].tagName'
-          fi
+        sh: gh release list --repo standardloop/{{.REPO_NAME}} --limit 1 --json tagName --jq '.[0].tagName'
       DYLIB_VERSION: '{{ trimPrefix "v" .DYLIB_VERSION_RAW }}'
       DYLIB_NAME: testing
     cmds:
@@ -345,12 +296,7 @@ tasks:
         vars:
           REPO_NAME: c-testing
           DYLIB_VERSION_RAW:
-            sh: |
-              if [ -n "$CI" ]; then
-                curl -s -H "Authorization: Bearer $GITHUB_TOKEN" https://api.github.com/repos/standardloop/{{.REPO_NAME}}/releases/latest | jq -r .tag_name
-              else
-                gh release list --repo standardloop/{{.REPO_NAME}} --limit 1 --json tagName --jq '.[0].tagName'
-              fi
+            sh: gh release list --repo standardloop/{{.REPO_NAME}} --limit 1 --json tagName --jq '.[0].tagName'
           DYLIB_VERSION: '{{ trimPrefix "v" .DYLIB_VERSION_RAW }}'
           DYLIB_NAME: testing
     status:
@@ -375,12 +321,7 @@ tasks:
     vars:
       REPO_NAME: c-yaml
       DYLIB_VERSION_RAW:
-        sh: |
-          if [ -n "$CI" ]; then
-            curl -s -H "Authorization: Bearer $GITHUB_TOKEN" https://api.github.com/repos/standardloop/{{.REPO_NAME}}/releases/latest | jq -r .tag_name
-          else
-            gh release list --repo standardloop/{{.REPO_NAME}} --limit 1 --json tagName --jq '.[0].tagName'
-          fi
+        sh: gh release list --repo standardloop/{{.REPO_NAME}} --limit 1 --json tagName --jq '.[0].tagName'
       DYLIB_VERSION: '{{ trimPrefix "v" .DYLIB_VERSION_RAW }}'
       DYLIB_NAME: yaml
     cmds:
@@ -389,12 +330,7 @@ tasks:
         vars:
           REPO_NAME: c-yaml
           DYLIB_VERSION_RAW:
-            sh: |
-              if [ -n "$CI" ]; then
-                curl -s -H "Authorization: Bearer $GITHUB_TOKEN" https://api.github.com/repos/standardloop/{{.REPO_NAME}}/releases/latest | jq -r .tag_name
-              else
-                gh release list --repo standardloop/{{.REPO_NAME}} --limit 1 --json tagName --jq '.[0].tagName'
-              fi
+            sh: gh release list --repo standardloop/{{.REPO_NAME}} --limit 1 --json tagName --jq '.[0].tagName'
           DYLIB_VERSION: '{{ trimPrefix "v" .DYLIB_VERSION_RAW }}'
           DYLIB_NAME: yaml
     status:
