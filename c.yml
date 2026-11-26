@@ -97,6 +97,7 @@ tasks:
         cd dependencies/{{.DYLIB_NAME}}
         curl -O -J -L https://github.com/standardloop/{{.REPO_NAME}}/releases/download/v{{.DYLIB_VERSION}}/libstandardloop-{{.DYLIB_NAME}}.zip
         unzip libstandardloop-{{.DYLIB_NAME}}.zip
+        sudo -v
         sudo mkdir -p /usr/local/lib/standardloop/
         sudo mkdir -p /usr/local/include/standardloop/
         sudo mv libstandardloop-{{.DYLIB_NAME}}.dylib /usr/local/lib/standardloop/
@@ -129,7 +130,6 @@ tasks:
 
   dependencies:logger:
     cmds:
-      - sudo -v
       - task: dependencies:helper-task
         vars:
           REPO_NAME: c-logger
@@ -138,7 +138,6 @@ tasks:
 
   dependencies:util:
     cmds:
-      - sudo -v
       - task: dependencies:helper-task
         vars:
           REPO_NAME: c-util
@@ -147,7 +146,6 @@ tasks:
 
   dependencies:collections:
     cmds:
-      - sudo -v
       - task: dependencies:helper-task
         vars:
           REPO_NAME: c-collections
@@ -156,7 +154,6 @@ tasks:
 
   dependencies:json:
     cmds:
-      - sudo -v
       - task: dependencies:helper-task
         vars:
           REPO_NAME: c-jon
@@ -165,7 +162,6 @@ tasks:
 
   dependencies:testing:
     cmds:
-      - sudo -v
       - task: dependencies:helper-task
         vars:
           REPO_NAME: c-testing
@@ -174,7 +170,6 @@ tasks:
 
   dependencies:yaml:
     cmds:
-      - sudo -v
       - task: dependencies:helper-task
         vars:
           REPO_NAME: c-yaml
@@ -183,7 +178,6 @@ tasks:
 
   dependencies:dynstring:
     cmds:
-      - sudo -v
       - task: dependencies:helper-task
         vars:
           REPO_NAME: c-dynstring
