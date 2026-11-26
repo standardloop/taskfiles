@@ -93,8 +93,8 @@ tasks:
     internal: true
     cmds:
       - |
-        mkdir -p dependencies-{{.DYLIB_NAME}}
-        cd dependencies-{{.DYLIB_NAME}}
+        mkdir -p dependencies/{{.DYLIB_NAME}}
+        cd dependencies/{{.DYLIB_NAME}}
         curl -O -J -L https://github.com/standardloop/{{.REPO_NAME}}/releases/download/v{{.DYLIB_VERSION}}/libstandardloop-{{.DYLIB_NAME}}.zip
         unzip libstandardloop-{{.DYLIB_NAME}}.zip
         sudo mkdir -p /usr/local/lib/standardloop/
