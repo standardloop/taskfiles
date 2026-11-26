@@ -93,14 +93,16 @@ tasks:
     internal: true
     cmds:
       - |
-        mkdir -p dependencies/tmp-{{.DYLIB_NAME}}
-        cd dependencies/tmp-{{.DYLIB_NAME}}
+        mkdir -p dependencies-{{.DYLIB_NAME}}
+        cd dependencies-{{.DYLIB_NAME}}
         curl -O -J -L https://github.com/standardloop/{{.REPO_NAME}}/releases/download/v{{.DYLIB_VERSION}}/libstandardloop-{{.DYLIB_NAME}}.zip
         unzip libstandardloop-{{.DYLIB_NAME}}.zip
         sudo mkdir -p /usr/local/lib/standardloop/
         sudo mkdir -p /usr/local/include/standardloop/
         sudo mv libstandardloop-{{.DYLIB_NAME}}.dylib /usr/local/lib/standardloop/
         sudo mv {{.DYLIB_NAME}}.h /usr/local/include/standardloop/ && rm libstandardloop-{{.DYLIB_NAME}}.zip
+    status:
+      - otool -L /usr/local/lib/standardloop/libstandardloop-{{.DYLIB_NAME}}.dylib | head -n 2 | tail -n 1 | grep "current version {{.DYLIB_VERSION}}"
 
   dependencies:helper-get-latest:
     internal: true
@@ -113,30 +115,19 @@ tasks:
   dependencies:get-latest:
     silent: true
     cmds:
-      - task: dependencies:helper-get-latest
+      - for:
+          - c-logger
+          - c-util
+          - c-collections
+          - c-testing
+          - c-json
+          - c-yaml
+          - c-dynstring
+        task: dependencies:helper-get-latest
         vars:
-          REPO_NAME: c-logger
-      - task: dependencies:helper-get-latest
-        vars:
-          REPO_NAME: c-util
-      - task: dependencies:helper-get-latest
-        vars:
-          REPO_NAME: c-collections
-      - task: dependencies:helper-get-latest
-        vars:
-          REPO_NAME: c-testing
-      - task: dependencies:helper-get-latest
-        vars:
-          REPO_NAME: c-json
-      - task: dependencies:helper-get-latest
-        vars:
-          REPO_NAME: c-yaml
+          REPO_NAME: "{{.ITEM}}"
 
   dependencies:logger:
-    vars:
-      REPO_NAME: c-logger
-      DYLIB_VERSION: 0.3.1
-      DYLIB_NAME: logger
     cmds:
       - sudo -v
       - task: dependencies:helper-task
@@ -144,33 +135,8 @@ tasks:
           REPO_NAME: c-logger
           DYLIB_VERSION: 0.3.1
           DYLIB_NAME: logger
-    status:
-      - otool -L /usr/local/lib/standardloop/libstandardloop-{{.DYLIB_NAME}}.dylib | head -n 2 | tail -n 1 | grep "current version {{.DYLIB_VERSION}}"
-
-  dependencies:logger:latest:
-    vars:
-      REPO_NAME: c-logger
-      DYLIB_VERSION_RAW:
-        sh: gh release list --repo standardloop/{{.REPO_NAME}} --limit 1 --json tagName --jq '.[0].tagName'
-      DYLIB_VERSION: '{{ trimPrefix "v" .DYLIB_VERSION_RAW }}'
-      DYLIB_NAME: logger
-    cmds:
-      - sudo -v
-      - task: dependencies:helper-task
-        vars:
-          REPO_NAME: c-logger
-          DYLIB_VERSION_RAW:
-            sh: gh release list --repo standardloop/{{.REPO_NAME}} --limit 1 --json tagName --jq '.[0].tagName'
-          DYLIB_VERSION: '{{ trimPrefix "v" .DYLIB_VERSION_RAW }}'
-          DYLIB_NAME: logger
-    status:
-      - otool -L /usr/local/lib/standardloop/libstandardloop-{{.DYLIB_NAME}}.dylib | head -n 2 | tail -n 1 | grep "current version {{.DYLIB_VERSION}}"
 
   dependencies:util:
-    vars:
-      REPO_NAME: c-util
-      DYLIB_VERSION: 0.0.9
-      DYLIB_NAME: util
     cmds:
       - sudo -v
       - task: dependencies:helper-task
@@ -178,33 +144,8 @@ tasks:
           REPO_NAME: c-util
           DYLIB_VERSION: 0.0.9
           DYLIB_NAME: util
-    status:
-      - otool -L /usr/local/lib/standardloop/libstandardloop-{{.DYLIB_NAME}}.dylib | head -n 2 | tail -n 1 | grep "current version {{.DYLIB_VERSION}}"
-
-  dependencies:util:latest:
-    vars:
-      REPO_NAME: c-util
-      DYLIB_VERSION_RAW:
-        sh: gh release list --repo standardloop/{{.REPO_NAME}} --limit 1 --json tagName --jq '.[0].tagName'
-      DYLIB_VERSION: '{{ trimPrefix "v" .DYLIB_VERSION_RAW }}'
-      DYLIB_NAME: util
-    cmds:
-      - sudo -v
-      - task: dependencies:helper-task
-        vars:
-          REPO_NAME: c-util
-          DYLIB_VERSION_RAW:
-            sh: gh release list --repo standardloop/{{.REPO_NAME}} --limit 1 --json tagName --jq '.[0].tagName'
-          DYLIB_VERSION: '{{ trimPrefix "v" .DYLIB_VERSION_RAW }}'
-          DYLIB_NAME: util
-    status:
-      - otool -L /usr/local/lib/standardloop/libstandardloop-{{.DYLIB_NAME}}.dylib | head -n 2 | tail -n 1 | grep "current version {{.DYLIB_VERSION}}"
 
   dependencies:collections:
-    vars:
-      REPO_NAME: c-collections
-      DYLIB_VERSION: 0.0.10
-      DYLIB_NAME: collections
     cmds:
       - sudo -v
       - task: dependencies:helper-task
@@ -212,33 +153,8 @@ tasks:
           REPO_NAME: c-collections
           DYLIB_VERSION: 0.0.10
           DYLIB_NAME: collections
-    status:
-      - otool -L /usr/local/lib/standardloop/libstandardloop-{{.DYLIB_NAME}}.dylib | head -n 2 | tail -n 1 | grep "current version {{.DYLIB_VERSION}}"
-
-  dependencies:collections:latest:
-    vars:
-      REPO_NAME: c-collections
-      DYLIB_VERSION_RAW:
-        sh: gh release list --repo standardloop/{{.REPO_NAME}} --limit 1 --json tagName --jq '.[0].tagName'
-      DYLIB_VERSION: '{{ trimPrefix "v" .DYLIB_VERSION_RAW }}'
-      DYLIB_NAME: collections
-    cmds:
-      - sudo -v
-      - task: dependencies:helper-task
-        vars:
-          REPO_NAME: c-collections
-          DYLIB_VERSION_RAW:
-            sh: gh release list --repo standardloop/{{.REPO_NAME}} --limit 1 --json tagName --jq '.[0].tagName'
-          DYLIB_VERSION: '{{ trimPrefix "v" .DYLIB_VERSION_RAW }}'
-          DYLIB_NAME: collections
-    status:
-      - otool -L /usr/local/lib/standardloop/libstandardloop-{{.DYLIB_NAME}}.dylib | head -n 2 | tail -n 1 | grep "current version {{.DYLIB_VERSION}}"
 
   dependencies:json:
-    vars:
-      REPO_NAME: c-json
-      DYLIB_VERSION: 0.0.7
-      DYLIB_NAME: json
     cmds:
       - sudo -v
       - task: dependencies:helper-task
@@ -246,33 +162,8 @@ tasks:
           REPO_NAME: c-jon
           DYLIB_VERSION: 0.0.7
           DYLIB_NAME: json
-    status:
-      - otool -L /usr/local/lib/standardloop/libstandardloop-{{.DYLIB_NAME}}.dylib | head -n 2 | tail -n 1 | grep "current version {{.DYLIB_VERSION}}"
-
-  dependencies:json:latest:
-    vars:
-      REPO_NAME: c-json
-      DYLIB_VERSION_RAW:
-        sh: gh release list --repo standardloop/{{.REPO_NAME}} --limit 1 --json tagName --jq '.[0].tagName'
-      DYLIB_VERSION: '{{ trimPrefix "v" .DYLIB_VERSION_RAW }}'
-      DYLIB_NAME: json
-    cmds:
-      - sudo -v
-      - task: dependencies:helper-task
-        vars:
-          REPO_NAME: c-json
-          DYLIB_VERSION_RAW:
-            sh: gh release list --repo standardloop/{{.REPO_NAME}} --limit 1 --json tagName --jq '.[0].tagName'
-          DYLIB_VERSION: '{{ trimPrefix "v" .DYLIB_VERSION_RAW }}'
-          DYLIB_NAME: json
-    status:
-      - otool -L /usr/local/lib/standardloop/libstandardloop-{{.DYLIB_NAME}}.dylib | head -n 2 | tail -n 1 | grep "current version {{.DYLIB_VERSION}}"
 
   dependencies:testing:
-    vars:
-      REPO_NAME: c-testing
-      DYLIB_VERSION: 0.0.4
-      DYLIB_NAME: testing
     cmds:
       - sudo -v
       - task: dependencies:helper-task
@@ -280,33 +171,8 @@ tasks:
           REPO_NAME: c-testing
           DYLIB_VERSION: 0.0.4
           DYLIB_NAME: testing
-    status:
-      - otool -L /usr/local/lib/standardloop/libstandardloop-{{.DYLIB_NAME}}.dylib | head -n 2 | tail -n 1 | grep "current version {{.DYLIB_VERSION}}"
-
-  dependencies:testing:latest:
-    vars:
-      REPO_NAME: c-testing
-      DYLIB_VERSION_RAW:
-        sh: gh release list --repo standardloop/{{.REPO_NAME}} --limit 1 --json tagName --jq '.[0].tagName'
-      DYLIB_VERSION: '{{ trimPrefix "v" .DYLIB_VERSION_RAW }}'
-      DYLIB_NAME: testing
-    cmds:
-      - sudo -v
-      - task: dependencies:helper-task
-        vars:
-          REPO_NAME: c-testing
-          DYLIB_VERSION_RAW:
-            sh: gh release list --repo standardloop/{{.REPO_NAME}} --limit 1 --json tagName --jq '.[0].tagName'
-          DYLIB_VERSION: '{{ trimPrefix "v" .DYLIB_VERSION_RAW }}'
-          DYLIB_NAME: testing
-    status:
-      - otool -L /usr/local/lib/standardloop/libstandardloop-{{.DYLIB_NAME}}.dylib | head -n 2 | tail -n 1 | grep "current version {{.DYLIB_VERSION}}"
 
   dependencies:yaml:
-    vars:
-      REPO_NAME: c-yaml
-      DYLIB_VERSION: 0.0.0
-      DYLIB_NAME: yaml
     cmds:
       - sudo -v
       - task: dependencies:helper-task
@@ -314,27 +180,16 @@ tasks:
           REPO_NAME: c-yaml
           DYLIB_VERSION: 0.0.0
           DYLIB_NAME: yaml
-    status:
-      - otool -L /usr/local/lib/standardloop/libstandardloop-{{.DYLIB_NAME}}.dylib | head -n 2 | tail -n 1 | grep "current version {{.DYLIB_VERSION}}"
 
-  dependencies:yaml:latest:
-    vars:
-      REPO_NAME: c-yaml
-      DYLIB_VERSION_RAW:
-        sh: gh release list --repo standardloop/{{.REPO_NAME}} --limit 1 --json tagName --jq '.[0].tagName'
-      DYLIB_VERSION: '{{ trimPrefix "v" .DYLIB_VERSION_RAW }}'
-      DYLIB_NAME: yaml
+  dependencies:dynstring:
     cmds:
       - sudo -v
       - task: dependencies:helper-task
         vars:
-          REPO_NAME: c-yaml
-          DYLIB_VERSION_RAW:
-            sh: gh release list --repo standardloop/{{.REPO_NAME}} --limit 1 --json tagName --jq '.[0].tagName'
-          DYLIB_VERSION: '{{ trimPrefix "v" .DYLIB_VERSION_RAW }}'
-          DYLIB_NAME: yaml
-    status:
-      - otool -L /usr/local/lib/standardloop/libstandardloop-{{.DYLIB_NAME}}.dylib | head -n 2 | tail -n 1 | grep "current version {{.DYLIB_VERSION}}"
+          REPO_NAME: c-dynstring
+          DYLIB_VERSION: 0.0.1
+          DYLIB_NAME: dynstring
+
   ####################################################### END ######################################################
 
   ####################################################### FMT ######################################################

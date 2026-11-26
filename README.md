@@ -212,29 +212,24 @@ Reusable tasks to:
 ```sh
 task: Available tasks for this project:
 * check-ci
-* release                           Build the dylib.
-* test:build                        Build the test program.
-* test:build-sanitize               Build the test with address sanitizer on.
+* release                          Build the dylib.
+* test:build                       Build the test program.
+* test:build-sanitize              Build the test with address sanitizer on.
 * test:clean
 * dependencies:helper-task
 * dependencies:helper-get-latest
 * dependencies:get-latest
 * dependencies:logger
-* dependencies:logger:latest
 * dependencies:util
-* dependencies:util:latest
 * dependencies:collections
-* dependencies:collections:latest
 * dependencies:json
-* dependencies:json:latest
 * dependencies:testing
-* dependencies:testing:latest
 * dependencies:yaml
-* dependencies:yaml:latest
+* dependencies:dynstring
 * fmt
 * docs
-* docs:doxygen                      https://www.doxygen.nl/
-* docs:moxygen                      https://0state.com/moxygen
+* docs:doxygen                     https://www.doxygen.nl/
+* docs:moxygen                     https://0state.com/moxygen
 * docs:readme
 * cloc
 ```
