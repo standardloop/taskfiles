@@ -149,7 +149,7 @@ tasks:
       - task: dependencies:helper-task
         vars:
           REPO_NAME: c-collections
-          DYLIB_VERSION: 0.0.12
+          DYLIB_VERSION: 0.0.13
           DYLIB_NAME: collections
 
   dependencies:json:
