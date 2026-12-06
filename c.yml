@@ -191,6 +191,15 @@ tasks:
     silent: true
     cmds:
       - find . \( -name "*.c" -o -name "*.h" \) -exec clang-format -style=file -i {} +
+
+  lint:
+    silent: true
+    cmds:
+      - find . -name "*.c" -exec clang-tidy -p . {} +
+
+  lint:fix:
+    cmds:
+      - find . -name "*.c" -exec clang-tidy -p . --fix --fix-errors {} +
   ####################################################### END ######################################################
 
   ####################################################### DOCS ######################################################

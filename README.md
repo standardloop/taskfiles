@@ -227,6 +227,8 @@ task: Available tasks for this project:
 * dependencies:yaml
 * dependencies:dynstring
 * fmt
+* lint
+* lint:fix
 * docs
 * docs:doxygen                     https://www.doxygen.nl/
 * docs:moxygen                     https://0state.com/moxygen
