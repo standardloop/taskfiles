@@ -156,8 +156,8 @@ tasks:
     cmds:
       - task: dependencies:helper-task
         vars:
-          REPO_NAME: c-jon
-          DYLIB_VERSION: 0.0.7
+          REPO_NAME: c-json
+          DYLIB_VERSION: 0.1.0
           DYLIB_NAME: json
 
   dependencies:testing:
