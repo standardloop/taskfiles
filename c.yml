@@ -133,7 +133,7 @@ tasks:
       - task: dependencies:helper-task
         vars:
           REPO_NAME: c-logger
-          DYLIB_VERSION: 0.3.1
+          DYLIB_VERSION: 0.4.0
           DYLIB_NAME: logger
 
   dependencies:util:
