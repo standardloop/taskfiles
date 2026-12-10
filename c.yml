@@ -36,8 +36,6 @@ tasks:
         -current_version {{.GH_RELEASE_VERSION}} \
         -compatibility_version {{.GH_RELEASE_VERSION}} \
         -o {{.DYLIB_NAME}}
-    sources:
-      - "*.c"
     generates:
       - "{{.DYLIB_NAME}}"
   ####################################################### END ######################################################
@@ -56,7 +54,8 @@ tasks:
         {{.DYN_LIBS_USED}} \
         -o {{.TEST_EXECUTABLE_NAME}}
     sources:
-      - "*.c"
+      - "**/*.c"
+      - "**/*.h"
     generates:
       - "{{.TEST_EXECUTABLE_NAME}}"
 
@@ -75,7 +74,8 @@ tasks:
         -fno-omit-frame-pointer \
         -o {{.TEST_EXECUTABLE_NAME}}-sanitize
     sources:
-      - "*.c"
+      - "**/*.c"
+      - "**/*.h"
     generates:
       - "{{.TEST_EXECUTABLE_NAME}}-sanitize"
 
