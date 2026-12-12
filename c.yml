@@ -179,7 +179,7 @@ tasks:
       - task: dependencies:helper-task
         vars:
           REPO_NAME: c-dynstring
-          DYLIB_VERSION: 0.0.1
+          DYLIB_VERSION: 0.0.2
           DYLIB_NAME: dynstring
 
   ####################################################### END ######################################################
