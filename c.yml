@@ -163,7 +163,7 @@ tasks:
       - task: dependencies:helper-task
         vars:
           REPO_NAME: c-testing
-          DYLIB_VERSION: 0.0.4
+          DYLIB_VERSION: 0.0.5
           DYLIB_NAME: testing
 
   dependencies:yaml:
